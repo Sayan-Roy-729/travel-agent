@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Reminder Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grid-lines"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="chat-shell">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="avatar">🤖</div>
+    <div class="header-info">
+      <div class="header-name">Personal Assistant</div>
+      <div class="status-row">
+        <div class="status-dot"></div>
+        <div class="status-text">online · ready</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="model-select">
+        <select id="modelSelector" onchange="changeModel(this.value)">
+          <option value="openrouter/free">Models</option>
+          <option value="stepfun/step-3.5-flash:free">Stepfun 3.5</option>
+          <option value="openai/gpt-oss-120b:free">GPT OSS 120B</option>
+          <option value="qwen/qwen3-next-80b-a3b-instruct:free">Qwen 80B</option>
+          <option value="qwen/qwen3-coder-480b-a35b:free">Qwen Coder 480B</option>
+          <option value="google/gemma-3-27b-it:free">Gemma 3 27B</option>
+          <option value="nvidia/nemotron-3-nano-30b-a3b:free">Nemotron Nano</option>
+        </select>
+      </div>
+      <button class="icon-btn" title="Clear chat" onclick="clearChat()">🗑</button>
+      <button class="icon-btn" title="Settings">⚙</button>
+    </div>
+  </div>
+
+  <!-- Quick chips -->
+  <div class="chips">
+    <div class="chip" onclick="sendChip(this)">⏰ Set a reminder</div>
+    <div class="chip" onclick="sendChip(this)">📋 Get weather updates</div>
+    <div class="chip" onclick="sendChip(this)">🗓 Schedule meeting</div>
+    <div class="chip" onclick="sendChip(this)">💊 Find out route</div>
+    <div class="chip" onclick="sendChip(this)">🎯 Daily goal</div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-box" id="chatBox">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">💬</div>
+      <div class="empty-title">How can I help you today?</div>
+      <div class="empty-sub">Set reminders, schedule tasks,<br>or just ask me anything.</div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <div class="input-wrap">
+      <button class="emoji-btn" onclick="toggleEmoji()">😊</button>
+      <input id="userInput" type="text" placeholder="Type a message…" autocomplete="off"
+        onkeydown="if(event.key==='Enter') sendMessage()" />
+    </div>
+    <button id="sendBtn" onclick="sendMessage()">➤</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

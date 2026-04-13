@@ -18,7 +18,7 @@ import os
 import uuid
 import traceback
 import logging
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from langchain_core.messages import AIMessage
 
@@ -50,6 +50,14 @@ from utils import (
 app = Flask(__name__)
 CORS(app)
 
+
+@app.route('/')
+def index():
+    return send_from_directory('Frontend', 'main.html')
+
+@app.route('/Frontend/<path:filename>')
+def frontend_files(filename):
+    return send_from_directory('Frontend', filename)
 
 # ── /chat ─────────────────────────────────────────────────────────────────────
 @app.route("/chat", methods=["POST"])
@@ -128,4 +136,4 @@ def health():
 
 # ── run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, use_reloader=False, port=5000)
